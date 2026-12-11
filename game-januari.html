@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edisi Spesial 19 Januari 🌅 — Untuk Chandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #0f2942 0%, #1a4b6e 50%, #2b6cb0 100%);
+      --card-bg: rgba(255, 253, 248, 0.96);
+      --primary: #d97706;
+      --primary-dark: #92400e;
+      --primary-light: #fde68a;
+      --accent-teal: #0284c7;
+      --text-main: #1e293b;
+      --text-muted: #52637a;
+      --shadow: 0 18px 42px rgba(7, 22, 38, 0.35);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 18px 52px;
+    }
+
+    /* Partikel Cahaya Latar */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-spark {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.45;
+      animation: riseUp linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.55; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-108vh) scale(1.15); opacity: 0; }
+    }
+
+    /* Top Bar Controls */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .top-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--primary-light);
+      color: var(--primary-dark);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .top-btn:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    #open-settings {
+      display: none;
+    }
+
+    #toggle-sound {
+      margin-left: auto;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 50px;
+      background: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+    }
+
+    /* Screen & Cards */
+    .screen {
+      display: none;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 2px solid #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px 28px;
+      margin: 0 auto;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .container-intro { max-width: 720px; }
+    .container-game { max-width: 680px; }
+    .container-letter { max-width: 640px; }
+    .container-vouchers { max-width: 1040px; margin: 30px auto 0; }
+
+    h1, .script-title {
+      font-family: 'Dancing Script', cursive;
+      color: var(--primary-dark);
+    }
+
+    .intro-title {
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .edition-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--primary-dark);
+      border: 1px solid #fcd34d;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.34);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(217, 119, 6, 0.45);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid #fcd34d;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: #fffbeb;
+      transform: translateY(-2px);
+    }
+
+    /* ================= MINI-GAME 1: TEBAK RANGKAIAN EMOJI ================= */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fef3c7;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    .emoji-display-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 24px 16px;
+      margin-bottom: 18px;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      letter-spacing: 8px;
+      box-shadow: inset 0 2px 8px rgba(217, 119, 6, 0.08);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* ================= MINI-GAME 2: URUTKAN LENTERA HARAPAN (1-12) ================= */
+    .lantern-banner {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lantern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 540px) {
+      .lantern-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .lantern-btn {
+      height: 68px;
+      border-radius: 16px;
+      border: 2px solid #fcd34d;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(180, 83, 9, 0.12);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .lantern-btn span.l-icon {
+      font-size: 1.1rem;
+      opacity: 0.55;
+    }
+
+    .lantern-btn:hover:not(.lit) {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+    }
+
+    .lantern-btn.lit {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border-color: #b45309;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+      cursor: default;
+      transform: scale(0.97);
+    }
+
+    .lantern-btn.lit span.l-icon {
+      opacity: 1;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeBox 0.32s ease;
+    }
+
+    /* ================= MINI-GAME 3: KARTU GOSOK KEJUTAN ================= */
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 190px;
+      margin: 12px auto 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.2);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      transition: opacity 0.45s ease;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* ================= KAPSUL WAKTU & SURAT CINTA ================= */
+    .capsule-stage {
+      margin: 16px auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .capsule-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px dashed #d97706;
+      border-radius: 26px;
+      padding: 28px 36px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .capsule-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .capsule-emoji {
+      font-size: 4.3rem;
+      display: block;
+      margin-bottom: 8px;
+      animation: floatCapsule 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCapsule {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .letter-card {
+      display: none;
+      text-align: left;
+      background: #fffdf9;
+      border: 2px solid var(--primary-light);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.55s ease;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    .letter-header {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem;
+      color: var(--primary-dark);
+      text-align: right;
+    }
+
+    /* Voucher Grid */
+    .voucher-section {
+      display: none;
+    }
+
+    .voucher-section.visible {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .voucher-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .voucher-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .voucher-card {
+      background: #fff;
+      border: 2px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.1);
+      transition: transform 0.22s ease;
+    }
+
+    .voucher-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .voucher-card.claimed {
+      background: #fffbeb;
+      border-style: solid;
+      border-color: #10b981;
+    }
+
+    .voucher-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .voucher-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .voucher-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .btn-claim {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .btn-claim:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: scale(1.02);
+    }
+
+    .btn-claim:disabled:not(.claimed-btn) {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .btn-claim.claimed-btn {
+      background: #d1fae5;
+      color: #065f46;
+      cursor: default;
+    }
+
+    .replay-wrapper {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--primary-light);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Modal Pengaturan Admin */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 66, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--primary-light);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="top-btn" id="open-settings">Pengaturan ⚙️</button>
+    <button class="top-btn" id="toggle-sound">Suara: Nyala 🔊</button>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <!-- Screen 0: Pembuka -->
+  <section class="screen active" id="screen-0">
+    <div class="card-box container-intro">
+      <div class="edition-badge">🌅 Edisi Spesial 19 Januari</div>
+      <div style="font-size: 3.3rem; margin-bottom: 8px;">🧭✨</div>
+      <h1 class="intro-title">Lembaran Baru Bareng <span id="display-her-name">Chandra</span>!</h1>
+      <p class="subtitle">
+        Selamat tanggal 19 di awal tahun ini sayang! Selesaikan 3 tantangan baru di bawah ini untuk membuka kapsul waktu dan <strong>3 voucher edisi Januari</strong> spesial buat kamu! 🎟️
+      </p>
+      <button class="btn-primary" id="btn-start">Mulai Tantangan 🌅</button>
+    </div>
+  </section>
+
+  <!-- Screen 1: Mini-Game 1 (Tebak Rangkaian Emoji) -->
+  <section class="screen" id="screen-1">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 1: Tebak Rangkaian Emoji 🧩</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        Terjemahkan <strong>4 kode emoji</strong> romantis di bawah ini dengan tepat!
+      </p>
+      <div class="game-hud">
+        <span>Soal: <strong id="quiz-progress">1</strong> / 4</span>
+        <span>Pilih Jawaban yang Pas ✨</span>
+      </div>
+      <div class="emoji-display-box" id="emoji-clue">🌙 + 🏍️ + 🍢</div>
+      <div class="quiz-options" id="quiz-options"></div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Mini-Game 2 (Urutkan Lentera Harapan 1-12) -->
+  <section class="screen" id="screen-2">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 2: Nyalakan 12 Lentera Harapan 🏮</h2>
+      <p class="subtitle" style="margin-bottom: 12px;">
+        Ketuk lentera secara berurutan dari angka <strong>1 sampai 12</strong> untuk menerangi harapan kita di tahun ini!
+      </p>
+      <div class="lantern-banner" id="lantern-banner">
+        Cari dan ketuk angka <strong>1</strong> terlebih dahulu ✨
+      </div>
+      <div class="lantern-grid" id="lantern-grid"></div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Mini-Game 3 (Kartu Gosok Kejutan) -->
+  <section class="screen" id="screen-3">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 3: Gosok Tiket Kejutan 🪙</h2>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        Gosok lapisan emas di kartu bawah pakai jari atau kursor sampai pesan rahasianya terbuka!
+      </p>
+      <div class="scratch-container">
+        <div class="scratch-secret">
+          <div style="font-size: 2.4rem; margin-bottom: 6px;">🎉💖</div>
+          <strong style="color: var(--primary-dark); font-size: 1.05rem;">Selamat! Tiket Terbuka!</strong>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
+            Kapsul Waktu 19 Januari siap dibuka!
+          </p>
+        </div>
+        <canvas id="scratch-canvas" width="380" height="190"></canvas>
+      </div>
+      <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); min-height: 24px;" id="scratch-status">
+        Gosok terus permukaan emasnya ya ✨
+      </div>
+      <button class="btn-primary" id="btn-to-reward" style="display: none; margin-top: 12px;">
+        Buka Kapsul Waktu Sekarang 🧭
+      </button>
+    </div>
+  </section>
+
+  <!-- Screen 4: Kapsul Waktu, Surat & Voucher Januari -->
+  <section class="screen" id="screen-4">
+    <div class="container-letter" style="margin: 0 auto; text-align: center;">
+      <h2 class="script-title section-title" style="color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,0.25);">
+        Yeay! Semua Tantangan Selesai 🎉
+      </h2>
+      <p class="subtitle" id="capsule-hint" style="color: #fef3c7;">
+        Klik kapsul waktu di bawah untuk membaca surat awal tahunmu 💌
+      </p>
+
+      <div class="capsule-stage" id="capsule-stage">
+        <button class="capsule-btn" id="btn-open-capsule">
+          <span class="capsule-emoji">🧭</span>
+          <strong style="color: var(--primary-dark); font-size: 1rem;">Buka Kapsul Waktu 19 Januari ✨</strong>
+        </button>
+      </div>
+
+      <div class="letter-card" id="letter-card">
+        <div class="letter-header">Untuk <span id="letter-to">Chandra</span>,</div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-sign">Melangkah bareng kamu,<br /><span id="letter-from">Pacarmu</span> ❤️</div>
+      </div>
+    </div>
+
+    <div class="container-vouchers voucher-section" id="voucher-section">
+      <div class="card-box" style="padding: 28px 22px;">
+        <h2 class="script-title section-title">Voucher Spesial Edisi Januari 🎟️</h2>
+        <p class="subtitle" id="voucher-quota-info" style="margin-bottom: 8px;">
+          Pilih maksimal <strong>3 voucher</strong> favoritmu (Sisa pilihan: <strong>3</strong> voucher)
+        </p>
+        <div class="voucher-grid" id="voucher-grid"></div>
+        <div class="replay-wrapper">
+          <button class="btn-secondary" id="btn-replay">Bermain Ulang 🔄</button>
+          <a href="index.html" class="btn-primary" id="btn-back-index">Kembali ke Daftar Game 🏠</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Pengaturan Admin (?admin=1) -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Pengaturan Edisi 19 Januari ⚙️</h3>
+        <button class="close-modal" id="close-settings">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="input-her-name">Nama Pacar</label>
+        <input type="text" id="input-her-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-my-name">Nama Pengirim</label>
+        <input type="text" id="input-my-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-letter">Isi Surat Cinta</label>
+        <textarea id="input-letter"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="input-bot-token">Telegram Bot Token</label>
+        <input type="text" id="input-bot-token" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-chat-id">Telegram Chat ID</label>
+        <input type="text" id="input-chat-id" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-save-settings">Simpan Perubahan 💾</button>
+        <button class="btn-secondary" id="btn-test-telegram">Tes Notifikasi Telegram 🔔</button>
+        <button class="btn-secondary" id="btn-copy-link">Salin Link Game Ini 🔗</button>
+        <button class="btn-secondary" id="btn-reset-claims" style="color: #b45309;">Reset Status Klaim Edisi Ini 🔄</button>
+      </div>
+      <div class="status-note" id="settings-status"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= KONFIGURASI EDISI JANUARI ================= */
+    const MAX_VOUCHER_CLAIMS = 3;
+
+    const DEFAULT_CONFIG = {
+      herName: 'Chandra',
+      myName: 'Pacarmu',
+      letter:
+        'Selamat tanggal 19 di bulan Januari ini sayang! 🌅\n\nSenang banget bisa memulai lembaran tahun yang baru masih bareng kamu. Semoga di tahun ini kita makin kompak, makin sering ketawa bareng, dan semua rencana baik kita dimudahkan jalannya.\n\nDi bawah ini aku siapin 8 voucher edisi Januari yang baru lagi—silakan pilih 3 yang paling pengen kamu pakai dalam waktu dekat ya! ❤️',
+      botToken: '9122408145:AAGUB1dYqGaPrDRydVHJ-rZLyV1Gaa0YM3k',
+      chatId: '1193866487'
+    };
+
+    /* 8 VOUCHER BARU EDISI JANUARI */
+    const VOUCHERS = [
+      {
+        id: 'sarapan_brunch',
+        icon: '🥞',
+        title: 'Traktir Sarapan / Brunch Spesial',
+        desc: 'Bangun pagi santai dan nikmati menu sarapan atau brunch favoritmu!'
+      },
+      {
+        id: 'wishlist_belanja',
+        icon: '🛍️',
+        title: 'Traktir Wishlist Pilihanmu',
+        desc: 'Pilih 1 barang lucu atau kebutuhan kecil yang lagi ada di keranjangmu!'
+      },
+      {
+        id: 'wisata_alam',
+        icon: '🌿',
+        title: 'Jalan-Jalan & Wisata Alam',
+        desc: 'Eksplor tempat baru, pantai, atau spot adem berdua buat refreshing!'
+      },
+      {
+        id: 'nonton_bioskop',
+        icon: '🎟️',
+        title: 'Nonton Bioskop Pilihanmu',
+        desc: 'Bebas pilih judul film, jam tayang, lengkap sama popcorn & minumannya!'
+      },
+      {
+        id: 'kopi_deeptalk',
+        icon: '☕',
+        title: 'Coffee Date & Deep Talk Sore',
+        desc: 'Nongkrong santai di kafe nyaman sambil ngobrolin rencana tahun ini.'
+      },
+      {
+        id: 'antar_jemput_vip',
+        icon: '🛵',
+        title: 'Layanan Antar-Jemput VIP',
+        desc: 'Aku siap antar atau jemput kamu ke mana pun kamu butuh tanpa banyak tanya!'
+      },
+      {
+        id: 'catatan_apresiasi',
+        icon: '✍️',
+        title: 'Surat Cinta & Apresiasi Khusus',
+        desc: 'Catatan khusus berisi hal-hal kecil tentangmu yang paling aku syukuri.'
+      },
+      {
+        id: 'wildcard_januari',
+        icon: '🌟',
+        title: '1x Permintaan Bebas (Wildcard)',
+        desc: 'Berlaku untuk 1 permintaan spesial apa pun dari kamu di bulan ini!'
+      }
+    ];
+
+    /* Penyimpanan lokal terpisah khusus edisi Januari */
+    const STORAGE_CONFIG_KEY = 'romantic_game_config_januari_v1';
+    const STORAGE_CLAIMS_KEY = 'romantic_game_claims_januari_v1';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === '1') {
+      document.getElementById('open-settings').style.display = 'inline-block';
+    }
+
+    const backIndexBtn = document.getElementById('btn-back-index');
+    if (backIndexBtn && window.location.search) {
+      backIndexBtn.href = 'index.html' + window.location.search;
+    }
+
+    function loadConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY)) || {};
+      } catch (e) {}
+
+      return {
+        herName: urlParams.get('to') || saved.herName || DEFAULT_CONFIG.herName,
+        myName: urlParams.get('from') || saved.myName || DEFAULT_CONFIG.myName,
+        letter: urlParams.get('msg') || saved.letter || DEFAULT_CONFIG.letter,
+        botToken: urlParams.get('token') || saved.botToken || DEFAULT_CONFIG.botToken,
+        chatId: urlParams.get('chat') || saved.chatId || DEFAULT_CONFIG.chatId
+      };
+    }
+
+    let config = loadConfig();
+    let claimedMap = {};
+    try {
+      claimedMap = JSON.parse(localStorage.getItem(STORAGE_CLAIMS_KEY)) || {};
+    } catch (e) {}
+
+    function getClaimedCount() {
+      return VOUCHERS.filter((v) => Boolean(claimedMap[v.id])).length;
+    }
+
+    /* ================= WEB AUDIO SOUND ================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.15, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSuccessChord() {
+      playTone(523.25, 0.2, 'sine', 0);
+      playTone(659.25, 0.2, 'sine', 0.08);
+      playTone(783.99, 0.3, 'sine', 0.16);
+    }
+
+    document.getElementById('toggle-sound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('toggle-sound').textContent = soundEnabled
+        ? 'Suara: Nyala 🔊'
+        : 'Suara: Mati 🔇';
+      if (soundEnabled) playTone(660, 0.12);
+    });
+
+    /* ================= PARTIKEL LATAR ================= */
+    const particlesEl = document.getElementById('particles');
+    const sparkIcons = ['✨', '🌅', '💛', '⭐', '🕊️'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'float-spark';
+      span.textContent = sparkIcons[i % sparkIcons.length];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = 9 + Math.random() * 8 + 's';
+      span.style.animationDelay = Math.random() * 8 + 's';
+      span.style.fontSize = 14 + Math.random() * 11 + 'px';
+      particlesEl.appendChild(span);
+    }
+
+    function applyConfigToUI() {
+      document.getElementById('display-her-name').textContent = config.herName;
+      document.getElementById('letter-to').textContent = config.herName;
+      document.getElementById('letter-body').textContent = config.letter;
+      document.getElementById('letter-from').textContent = config.myName;
+    }
+    applyConfigToUI();
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /* ================= NAVIGASI SCREEN ================= */
+    function goToScreen(index) {
+      document.querySelectorAll('.screen').forEach((s, idx) => {
+        s.classList.toggle('active', idx === index);
+      });
+      document.querySelectorAll('.step-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx <= index);
+      });
+
+      if (index === 1) initEmojiQuiz();
+      if (index === 2) initLanternGame();
+      if (index === 3) initScratchCard();
+      if (index === 4) renderVouchers();
+    }
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      playSuccessChord();
+      goToScreen(1);
+    });
+
+    /* ================= MINI-GAME 1: TEBAK RANGKAIAN EMOJI (VARIATIF) ================= */
+    const EMOJI_QUIZ_BANK = [
+      {
+        id: 'q1',
+        emojis: '🌙 + 🏍️ + 🍢',
+        answer: 'Night drive sambil jajan malam berdua',
+        options: ['Night drive sambil jajan malam berdua', 'Belajar masak di dapur pagi-pagi', 'Olahraga lari maraton']
+      },
+      {
+        id: 'q2',
+        emojis: '🌧️ + 🎬 + 🍿',
+        answer: 'Movie marathon hangat pas hujan',
+        options: ['Movie marathon hangat pas hujan', 'Berenang di pantai siang bolong', 'Pergi mendaki gunung']
+      },
+      {
+        id: 'q3',
+        emojis: '☕ + 💬 + 🌅',
+        answer: 'Ngopi santai sambil deep talk',
+        options: ['Ngopi santai sambil deep talk', 'Lomba makan pedas', 'Tidur siang sendirian']
+      },
+      {
+        id: 'q4',
+        emojis: '📸 + 😄 + ✌️',
+        answer: 'Foto photobox gaya gemas berdua',
+        options: ['Foto photobox gaya gemas berdua', 'Servis motor di bengkel', 'Rapat kerja lembur']
+      },
+      {
+        id: 'q5',
+        emojis: '🥺 + 🤗 + ❤️',
+        answer: 'Pelukan hangat penghilang capek',
+        options: ['Pelukan hangat penghilang capek', 'Main petak umpet', 'Belanja bulanan di pasar']
+      },
+      {
+        id: 'q6',
+        emojis: '🍜 + 🧋 + 😋',
+        answer: 'Ditraktir makan & minuman favorit',
+        options: ['Ditraktir makan & minuman favorit', 'Puasa seharian penuh', 'Cuci piring bertumpuk']
+      },
+      {
+        id: 'q7',
+        emojis: '🌅 + 🌊 + 🚶‍♂️🚶‍♀️',
+        answer: 'Jalan santai menikmati sunset di pantai',
+        options: ['Jalan santai menikmati sunset di pantai', 'Macet-macetan di jalan tol', 'Ngerjain tugas kuliah']
+      },
+      {
+        id: 'q8',
+        emojis: '😴 + 🛏️ + 👑',
+        answer: 'Bebas mager seharian dilayani penuh',
+        options: ['Bebas mager seharian dilayani penuh', 'Beres-beres gudang rumah', 'Bangun jam 4 subuh']
+      },
+      {
+        id: 'q9',
+        emojis: '🎤 + 🎶 + 😂',
+        answer: 'Karaoke nyanyi lagu favorit tanpa jaim',
+        options: ['Karaoke nyanyi lagu favorit tanpa jaim', 'Baca buku di perpustakaan sepi', 'Nonton berita politik']
+      },
+      {
+        id: 'q10',
+        emojis: '🍨 + 🍰 + 🍓',
+        answer: 'Berburu dessert manis & es krim',
+        options: ['Berburu dessert manis & es krim', 'Makan obat pahit', 'Diet tanpa gula']
+      }
+    ];
+
+    const QUIZ_PER_ROUND = 4;
+    let previousQuizIds = new Set();
+    let activeQuizList = [];
+    let quizIdx = 0;
+    let quizLocked = false;
+
+    function initEmojiQuiz() {
+      quizIdx = 0;
+      quizLocked = false;
+
+      let pool = EMOJI_QUIZ_BANK.filter((q) => !previousQuizIds.has(q.id));
+      if (pool.length < QUIZ_PER_ROUND) {
+        previousQuizIds.clear();
+        pool = [...EMOJI_QUIZ_BANK];
+      }
+
+      activeQuizList = shuffleArray(pool).slice(0, QUIZ_PER_ROUND);
+      previousQuizIds = new Set(activeQuizList.map((q) => q.id));
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizLocked = false;
+      const current = activeQuizList[quizIdx];
+      document.getElementById('quiz-progress').textContent = quizIdx + 1;
+      document.getElementById('emoji-clue').textContent = current.emojis;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      shuffleArray(current.options).forEach((optText) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.textContent = optText;
+
+        btn.addEventListener('click', () => {
+          if (quizLocked) return;
+
+          if (optText === current.answer) {
+            quizLocked = true;
+            btn.classList.add('correct');
+            playSuccessChord();
+
+            setTimeout(() => {
+              quizIdx++;
+              if (quizIdx < activeQuizList.length) {
+                renderQuizQuestion();
+              } else {
+                goToScreen(2);
+              }
+            }, 550);
+          } else {
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            playTone(240, 0.16, 'triangle');
+          }
+        });
+
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    /* ================= MINI-GAME 2: URUTKAN LENTERA HARAPAN (1-12) ================= */
+    const LANTERN_WISHES = [
+      '1. Kesehatan selalu menyertai kita 💪',
+      '2. Rezeki lancar & penuh berkah ✨',
+      '3. Komunikasi makin hangat & terbuka 💬',
+      '4. Makin banyak tawa setiap hari 😄',
+      '5. Sabar menghadapi setiap ujian 🤝',
+      '6. Makin banyak tempat baru dikunjungi 🗺️',
+      '7. Saling dukung impian masing-masing 🌟',
+      '8. Waktu berkualitas berdua makin sering 🕰️',
+      '9. Selalu jadi tempat pulang ternyaman 🏡',
+      '10. Makin dewasa & saling mengerti 💖',
+      '11. Kebahagiaan sederhana setiap hari 🌸',
+      '12. Semua lentera menyala terang! 🏮✨'
+    ];
+
+    let nextLanternNum = 1;
+
+    function initLanternGame() {
+      nextLanternNum = 1;
+      const grid = document.getElementById('lantern-grid');
+      const banner = document.getElementById('lantern-banner');
+      grid.innerHTML = '';
+      banner.innerHTML = 'Cari dan ketuk angka <strong>1</strong> terlebih dahulu ✨';
+
+      const numbers = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+
+      numbers.forEach((num) => {
+        const btn = document.createElement('button');
+        btn.className = 'lantern-btn';
+        btn.innerHTML = `<span class="l-icon">🏮</span><span>${num}</span>`;
+
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('lit')) return;
+
+          if (num === nextLanternNum) {
+            btn.classList.add('lit');
+            playTone(420 + num * 32, 0.13);
+            banner.textContent = LANTERN_WISHES[num - 1];
+            nextLanternNum++;
+
+            if (nextLanternNum > 12) {
+              playSuccessChord();
+              setTimeout(() => goToScreen(3), 750);
+            }
+          } else {
+            playTone(230, 0.14, 'triangle');
+            btn.classList.remove('shake');
+            void btn.offsetWidth;
+            btn.classList.add('shake');
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /* ================= MINI-GAME 3: KARTU GOSOK KEJUTAN ================= */
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    let isScratching = false;
+    let scratchCompleted = false;
+    let strokeCounter = 0;
+
+    function initScratchCard() {
+      scratchCompleted = false;
+      isScratching = false;
+      strokeCounter = 0;
+
+      scratchCanvas.style.opacity = '1';
+      scratchCanvas.style.pointerEvents = 'auto';
+      document.getElementById('scratch-status').textContent = 'Gosok terus permukaan emasnya ya ✨';
+      document.getElementById('btn-to-reward').style.display = 'none';
+
+      // Gambar lapisan foil emas
+      scratchCtx.globalCompositeOperation = 'source-over';
+      const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+      grad.addColorStop(0, '#f59e0b');
+      grad.addColorStop(0.5, '#fbbf24');
+      grad.addColorStop(1, '#d97706');
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      // Pola bintik kilau
+      scratchCtx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+      for (let i = 0; i < 40; i++) {
+        scratchCtx.beginPath();
+        scratchCtx.arc(
+          Math.random() * scratchCanvas.width,
+          Math.random() * scratchCanvas.height,
+          2 + Math.random() * 4,
+          0,
+          Math.PI * 2
+        );
+        scratchCtx.fill();
+      }
+
+      // Teks instruksi di atas lapisan gosok
+      scratchCtx.fillStyle = '#78350f';
+      scratchCtx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+      scratchCtx.textAlign = 'center';
+      scratchCtx.textBaseline = 'middle';
+      scratchCtx.fillText('✨ GOSOK DI SINI ✨', scratchCanvas.width / 2, scratchCanvas.height / 2 - 12);
+      scratchCtx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+      scratchCtx.fillText('Buka tiket kapsul waktu Januari', scratchCanvas.width / 2, scratchCanvas.height / 2 + 16);
+    }
+
+    function getCanvasPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height
+      };
+    }
+
+    function scratchAt(pos) {
+      if (scratchCompleted) return;
+      scratchCtx.globalCompositeOperation = 'destination-out';
+      scratchCtx.lineCap = 'round';
+      scratchCtx.lineJoin = 'round';
+      scratchCtx.lineWidth = 42;
+
+      scratchCtx.beginPath();
+      scratchCtx.arc(pos.x, pos.y, 21, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      strokeCounter++;
+      if (strokeCounter % 12 === 0) {
+        playTone(620, 0.05);
+        checkScratchProgress();
+      }
+    }
+
+    function checkScratchProgress() {
+      if (scratchCompleted) return;
+      const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      const step = 16; // sampling cepat
+      const totalSamples = imgData.length / (4 * step);
+
+      for (let i = 3; i < imgData.length; i += 4 * step) {
+        if (imgData[i] < 128) cleared++;
+      }
+
+      const ratio = cleared / totalSamples;
+      if (ratio >= 0.48) {
+        scratchCompleted = true;
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+        playSuccessChord();
+        document.getElementById('scratch-status').textContent = 'Yeay! Tiket kejutan berhasil digosok 🎉';
+        document.getElementById('btn-to-reward').style.display = 'inline-flex';
+      }
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      isScratching = true;
+      scratchAt(getCanvasPos(e));
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isScratching) return;
+      scratchAt(getCanvasPos(e));
+    });
+    window.addEventListener('mouseup', () => {
+      if (isScratching) {
+        isScratching = false;
+        checkScratchProgress();
+      }
+    });
+
+    scratchCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isScratching = true;
+      scratchAt(getCanvasPos(e));
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isScratching) return;
+      scratchAt(getCanvasPos(e));
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchend', () => {
+      isScratching = false;
+      checkScratchProgress();
+    });
+
+    document.getElementById('btn-to-reward').addEventListener('click', () => {
+      playSuccessChord();
+      goToScreen(4);
+    });
+
+    /* ================= KAPSUL WAKTU & SURAT CINTA ================= */
+    const capsuleStage = document.getElementById('capsule-stage');
+    const letterCard = document.getElementById('letter-card');
+    const voucherSection = document.getElementById('voucher-section');
+    const capsuleHint = document.getElementById('capsule-hint');
+
+    document.getElementById('btn-open-capsule').addEventListener('click', () => {
+      playSuccessChord();
+      capsuleStage.style.display = 'none';
+      capsuleHint.textContent = 'Kapsul waktu Januari telah terbuka 🌅';
+      letterCard.classList.add('visible');
+      voucherSection.classList.add('visible');
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      capsuleStage.style.display = 'flex';
+      letterCard.classList.remove('visible');
+      voucherSection.classList.remove('visible');
+      capsuleHint.textContent = 'Klik kapsul waktu di bawah untuk membaca surat awal tahunmu 💌';
+      playTone(580, 0.14);
+      goToScreen(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ================= VOUCHER JANUARI (MAKS. 3) & TELEGRAM ================= */
+    async function sendTelegramMessage(text) {
+      const token = (config.botToken || '').trim();
+      const chatId = (config.chatId || '').trim();
+      if (!token || !chatId) return false;
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        });
+        return res.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function renderVouchers() {
+      const grid = document.getElementById('voucher-grid');
+      const quotaInfo = document.getElementById('voucher-quota-info');
+      grid.innerHTML = '';
+
+      const claimedCount = getClaimedCount();
+      const remainingClaims = Math.max(0, MAX_VOUCHER_CLAIMS - claimedCount);
+      const isLimitReached = claimedCount >= MAX_VOUCHER_CLAIMS;
+
+      quotaInfo.innerHTML = isLimitReached
+        ? `Kamu sudah mengklaim <strong>${MAX_VOUCHER_CLAIMS} dari ${MAX_VOUCHER_CLAIMS}</strong> voucher edisi Januari! 💖`
+        : `Pilih maksimal <strong>${MAX_VOUCHER_CLAIMS} voucher</strong> favoritmu (Sisa pilihan: <strong>${remainingClaims}</strong> voucher)`;
+
+      VOUCHERS.forEach((v) => {
+        const isClaimed = Boolean(claimedMap[v.id]);
+        const isDisabled = isClaimed || isLimitReached;
+
+        let buttonLabel = 'Klaim Voucher Ini 🎟️';
+        if (isClaimed) buttonLabel = 'Terklaim ✅';
+        else if (isLimitReached) buttonLabel = 'Kuota 3 Voucher Penuh 🔒';
+
+        const card = document.createElement('div');
+        card.className = 'voucher-card' + (isClaimed ? ' claimed' : '');
+
+        card.innerHTML = `
+          <div>
+            <div class="voucher-icon">${v.icon}</div>
+            <div class="voucher-title">${v.title}</div>
+            <div class="voucher-desc">${v.desc}</div>
+          </div>
+          <button class="btn-claim ${isClaimed ? 'claimed-btn' : ''}" ${isDisabled ? 'disabled' : ''}>
+            ${buttonLabel}
+          </button>
+        `;
+
+        const btn = card.querySelector('.btn-claim');
+        if (!isDisabled) {
+          btn.addEventListener('click', () => {
+            if (getClaimedCount() >= MAX_VOUCHER_CLAIMS || claimedMap[v.id]) return;
+
+            claimedMap[v.id] = true;
+            try {
+              localStorage.setItem(STORAGE_CLAIMS_KEY, JSON.stringify(claimedMap));
+            } catch (e) {}
+
+            playSuccessChord();
+            renderVouchers();
+
+            const totalClaimed = getClaimedCount();
+            const msg =
+              `🌅 <b>Voucher Edisi 19 Januari Diklaim! (${totalClaimed}/${MAX_VOUCHER_CLAIMS})</b>\n\n` +
+              `👤 <b>Dari:</b> ${config.herName}\n` +
+              `🎁 <b>Voucher:</b> ${v.icon} ${v.title}\n` +
+              `📝 <b>Detail:</b> ${v.desc}`;
+
+            sendTelegramMessage(msg);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ================= MODAL PENGATURAN ADMIN (?admin=1) ================= */
+    const modal = document.getElementById('settings-modal');
+    const statusNote = document.getElementById('settings-status');
+
+    document.getElementById('open-settings').addEventListener('click', () => {
+      document.getElementById('input-her-name').value = config.herName;
+      document.getElementById('input-my-name').value = config.myName;
+      document.getElementById('input-letter').value = config.letter;
+      document.getElementById('input-bot-token').value = config.botToken;
+      document.getElementById('input-chat-id').value = config.chatId;
+      statusNote.textContent = '';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('close-settings').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      config = {
+        herName: document.getElementById('input-her-name').value.trim() || DEFAULT_CONFIG.herName,
+        myName: document.getElementById('input-my-name').value.trim() || DEFAULT_CONFIG.myName,
+        letter: document.getElementById('input-letter').value.trim() || DEFAULT_CONFIG.letter,
+        botToken: document.getElementById('input-bot-token').value.trim(),
+        chatId: document.getElementById('input-chat-id').value.trim()
+      };
+      try {
+        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
+      } catch (e) {}
+      applyConfigToUI();
+      playSuccessChord();
+      statusNote.textContent = 'Pengaturan berhasil disimpan ✅';
+    });
+
+    document.getElementById('btn-test-telegram').addEventListener('click', async () => {
+      config.botToken = document.getElementById('input-bot-token').value.trim();
+      config.chatId = document.getElementById('input-chat-id').value.trim();
+      statusNote.textContent = 'Mengirim pesan tes...';
+      const ok = await sendTelegramMessage(
+        `🔔 <b>Tes Edisi 19 Januari Berhasil!</b>\nNotifikasi untuk <b>${config.herName}</b> sudah aktif 💖`
+      );
+      statusNote.textContent = ok
+        ? 'Berhasil! Cek pesan masuk di Telegram kamu ✅'
+        : 'Gagal mengirim. Pastikan Token & Chat ID benar ❌';
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', async () => {
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('to', config.herName);
+      url.searchParams.set('from', config.myName);
+      url.searchParams.set('msg', config.letter);
+      url.searchParams.set('token', config.botToken);
+      url.searchParams.set('chat', config.chatId);
+
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        statusNote.textContent = 'Link khusus berhasil disalin 🔗';
+      } catch (e) {
+        statusNote.textContent = 'Gagal menyalin otomatis. Salin URL dari browser.';
+      }
+    });
+
+    document.getElementById('btn-reset-claims').addEventListener('click', () => {
+      claimedMap = {};
+      try {
+        localStorage.removeItem(STORAGE_CLAIMS_KEY);
+      } catch (e) {}
+      renderVouchers();
+      playTone(520, 0.14);
+      statusNote.textContent = 'Kuota 3 voucher edisi ini berhasil di-reset 🔄';
+    });
+  </script>
+</body>
+</html>
