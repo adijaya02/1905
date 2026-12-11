@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edisi Spesial 19 Desember ✨ — Untuk Chandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #241336 0%, #3b1854 48%, #5c2263 100%);
+      --card-bg: rgba(255, 250, 253, 0.95);
+      --primary: #db2777;
+      --primary-dark: #9d174d;
+      --primary-light: #fbcfe8;
+      --gold: #f59e0b;
+      --text-main: #2a1236;
+      --text-muted: #6b4c7a;
+      --shadow: 0 18px 42px rgba(12, 4, 24, 0.35);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 18px 52px;
+    }
+
+    /* Partikel Bintang Latar */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-bg {
+      position: absolute;
+      color: #fde68a;
+      opacity: 0.45;
+      animation: twinkle ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.85); }
+      to { opacity: 0.85; transform: scale(1.15); }
+    }
+
+    /* Top Bar Controls */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .top-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--primary-light);
+      color: var(--primary-dark);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .top-btn:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    #open-settings {
+      display: none;
+    }
+
+    #toggle-sound {
+      margin-left: auto;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 50px;
+      background: #f472b6;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.7);
+    }
+
+    /* Screen & Cards */
+    .screen {
+      display: none;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 2px solid #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px 28px;
+      margin: 0 auto;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .container-intro { max-width: 720px; }
+    .container-game { max-width: 680px; }
+    .container-letter { max-width: 640px; }
+    .container-vouchers { max-width: 1040px; margin: 30px auto 0; }
+
+    h1, .script-title {
+      font-family: 'Dancing Script', cursive;
+      color: var(--primary-dark);
+    }
+
+    .intro-title {
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .edition-badge {
+      display: inline-block;
+      background: #fdf2f8;
+      color: var(--primary);
+      border: 1px solid #fbcfe8;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.32);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(219, 39, 119, 0.42);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary-light);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: #fdf2f8;
+      transform: translateY(-2px);
+    }
+
+    /* ================= MINI-GAME 1: TANGKAP BINTANG HARAPAN ================= */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fdf2f8;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    #sky-arena {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      background: radial-gradient(circle at 50% 25%, #3b1d5e 0%, #160a26 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #f9a8d4;
+      user-select: none;
+    }
+
+    .wish-star {
+      position: absolute;
+      font-size: 2.3rem;
+      cursor: pointer;
+      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.85));
+      animation: floatStar 1.4s ease-in-out infinite alternate;
+      transition: transform 0.15s ease;
+      padding: 6px;
+    }
+
+    .wish-star:active {
+      transform: scale(1.3);
+    }
+
+    @keyframes floatStar {
+      from { transform: translateY(-6px) scale(0.95); }
+      to { transform: translateY(6px) scale(1.1); }
+    }
+
+    .wish-toast {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary-dark);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    /* ================= MINI-GAME 2: SUSUN KATA CINTA (TAP TILES) ================= */
+    .word-hint-box {
+      background: #fdf2f8;
+      border: 1.5px dashed #f472b6;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .answer-slots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      min-height: 52px;
+    }
+
+    .slot-box {
+      width: 44px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px dashed #db2777;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slot-box.filled {
+      border-style: solid;
+      background: #fce7f3;
+      transform: translateY(-2px);
+    }
+
+    .letter-pool {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .letter-tile {
+      width: 46px;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(219, 39, 119, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .letter-tile:hover:not(:disabled) {
+      transform: translateY(-3px);
+    }
+
+    .letter-tile:disabled {
+      opacity: 0.25;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeBox 0.35s ease;
+    }
+
+    /* ================= MINI-GAME 3: ISI BATERAI SAYANG ================= */
+    .meter-wrapper {
+      max-width: 420px;
+      margin: 14px auto 22px;
+      background: #fce7f3;
+      border-radius: 999px;
+      height: 28px;
+      padding: 4px;
+      border: 2px solid #f9a8d4;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6 0%, #db2777 60%, #f59e0b 100%);
+      transition: width 0.12s ease-out;
+    }
+
+    .charge-btn {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 5px solid #fbcfe8;
+      background: radial-gradient(circle at 35% 35%, #f472b6, #be185d);
+      color: #fff;
+      font-size: 3.2rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.4);
+      transition: transform 0.08s ease;
+      user-select: none;
+      touch-action: manipulation;
+      margin: 8px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .charge-btn:active {
+      transform: scale(0.91);
+    }
+
+    /* ================= KOTAK KADO KEJUTAN & SURAT ================= */
+    .gift-stage {
+      margin: 16px auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gift-box-btn {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+      border: 3px dashed #db2777;
+      border-radius: 26px;
+      padding: 28px 36px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .gift-box-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .gift-emoji {
+      font-size: 4.4rem;
+      display: block;
+      margin-bottom: 8px;
+      animation: bounceGift 1.5s infinite;
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .letter-card {
+      display: none;
+      text-align: left;
+      background: #fffdf9;
+      border: 2px solid var(--primary-light);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.55s ease;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    .letter-header {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem;
+      color: var(--primary-dark);
+      text-align: right;
+    }
+
+    /* Voucher Grid */
+    .voucher-section {
+      display: none;
+    }
+
+    .voucher-section.visible {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .voucher-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .voucher-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .voucher-card {
+      background: #fff;
+      border: 2px dashed #f472b6;
+      border-radius: 20px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.1);
+      transition: transform 0.22s ease;
+    }
+
+    .voucher-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .voucher-card.claimed {
+      background: #fdf2f8;
+      border-style: solid;
+      border-color: #10b981;
+    }
+
+    .voucher-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .voucher-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .voucher-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .btn-claim {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .btn-claim:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: scale(1.02);
+    }
+
+    .btn-claim:disabled:not(.claimed-btn) {
+      background: #f3e8ff;
+      color: #866899;
+      cursor: not-allowed;
+    }
+
+    .btn-claim.claimed-btn {
+      background: #d1fae5;
+      color: #065f46;
+      cursor: default;
+    }
+
+    .replay-wrapper {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--primary-light);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Modal Pengaturan Admin */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 10, 38, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--primary-light);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="top-btn" id="open-settings">Pengaturan ⚙️</button>
+    <button class="top-btn" id="toggle-sound">Suara: Nyala 🔊</button>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <!-- Screen 0: Pembuka -->
+  <section class="screen active" id="screen-0">
+    <div class="card-box container-intro">
+      <div class="edition-badge">✨ Edisi Spesial 19 Desember</div>
+      <div style="font-size: 3.3rem; margin-bottom: 8px;">🌠💖</div>
+      <h1 class="intro-title">Selamat Tanggal 19, <span id="display-her-name">Chandra</span>!</h1>
+      <p class="subtitle">
+        Di penghujung tahun ini, aku siapin 3 tantangan baru yang beda dari sebelumnya. Selesaikan semuanya untuk membuka kotak kado kejutan dan <strong>3 voucher edisi baru</strong> di akhir ya! 🎁
+      </p>
+      <button class="btn-primary" id="btn-start">Mulai Petualangan ✨</button>
+    </div>
+  </section>
+
+  <!-- Screen 1: Mini-Game 1 (Tangkap Bintang Harapan) -->
+  <section class="screen" id="screen-1">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 1: Tangkap Bintang Harapan 🌠</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        Ketuk <strong>8 bintang</strong> yang bersinar di langit malam untuk mengumpulkan doa & harapan baik kita!
+      </p>
+      <div class="game-hud">
+        <span>Bintang Terkumpul: <strong id="star-score">0</strong> / 8</span>
+        <span>Ketuk Bintangnya ✨</span>
+      </div>
+      <div id="sky-arena">
+        <div class="wish-toast" id="wish-toast">Ketuk bintang yang muncul di langit malam ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Mini-Game 2 (Susun Kata Rahasia) -->
+  <section class="screen" id="screen-2">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 2: Susun Kata Rahasia 🔤</h2>
+      <p class="subtitle" style="margin-bottom: 12px;">
+        Ketuk huruf-huruf acak di bawah untuk menyusun kata yang tepat (<strong id="word-progress">1</strong>/3)
+      </p>
+      <div class="word-hint-box" id="word-hint">Petunjuk akan muncul di sini</div>
+      <div class="answer-slots" id="answer-slots"></div>
+      <div class="letter-pool" id="letter-pool"></div>
+      <button class="btn-secondary" id="btn-clear-word" style="padding: 9px 18px; font-size: 0.85rem;">Ulangi Susunan 🔄</button>
+    </div>
+  </section>
+
+  <!-- Screen 3: Mini-Game 3 (Isi Penuh Baterai Sayang) -->
+  <section class="screen" id="screen-3">
+    <div class="card-box container-game">
+      <h2 class="script-title section-title">Tantangan 3: Isi Baterai Peluk & Sayang 🔋💖</h2>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        Ketuk tombol hati di bawah berulang kali dengan cepat sampai terisi penuh <strong>100%</strong> untuk membuka kotak kadonya!
+      </p>
+      <div class="meter-wrapper">
+        <div class="meter-fill" id="meter-fill"></div>
+      </div>
+      <div style="font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">
+        Energi Cinta: <span id="meter-percent">0</span>%
+      </div>
+      <button class="charge-btn" id="btn-charge" aria-label="Isi Baterai Cinta">💖</button>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Ayo tap terus jangan berhenti! ⚡</p>
+    </div>
+  </section>
+
+  <!-- Screen 4: Kotak Kado, Surat & Voucher Baru -->
+  <section class="screen" id="screen-4">
+    <div class="container-letter" style="margin: 0 auto; text-align: center;">
+      <h2 class="script-title section-title" style="color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,0.25);">
+        Yeay! Kotak Kado Terbuka 🎉
+      </h2>
+      <p class="subtitle" id="gift-hint" style="color: #fce7f3;">
+        Klik kotak kado spesial di bawah untuk membuka isinya 🎁
+      </p>
+
+      <div class="gift-stage" id="gift-stage">
+        <button class="gift-box-btn" id="btn-open-gift">
+          <span class="gift-emoji">🎁</span>
+          <strong style="color: var(--primary-dark); font-size: 1rem;">Buka Kado 19 Desember ✨</strong>
+        </button>
+      </div>
+
+      <div class="letter-card" id="letter-card">
+        <div class="letter-header">Untuk <span id="letter-to">Chandra</span>,</div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-sign">Selalu sayang kamu,<br /><span id="letter-from">Pacarmu</span> ❤️</div>
+      </div>
+    </div>
+
+    <div class="container-vouchers voucher-section" id="voucher-section">
+      <div class="card-box" style="padding: 28px 22px;">
+        <h2 class="script-title section-title">Voucher Spesial Edisi Desember 🎟️</h2>
+        <p class="subtitle" id="voucher-quota-info" style="margin-bottom: 8px;">
+          Pilih maksimal <strong>3 voucher</strong> favoritmu (Sisa pilihan: <strong>3</strong> voucher)
+        </p>
+        <div class="voucher-grid" id="voucher-grid"></div>
+        <div class="replay-wrapper">
+          <button class="btn-secondary" id="btn-replay">Bermain Ulang 🔄</button>
+          <a href="index.html" class="btn-primary" id="btn-back-index">Kembali ke Daftar Game 🏠</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Pengaturan Admin (?admin=1) -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Pengaturan Edisi 19 Desember ⚙️</h3>
+        <button class="close-modal" id="close-settings">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="input-her-name">Nama Pacar</label>
+        <input type="text" id="input-her-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-my-name">Nama Pengirim</label>
+        <input type="text" id="input-my-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-letter">Isi Surat Cinta</label>
+        <textarea id="input-letter"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="input-bot-token">Telegram Bot Token</label>
+        <input type="text" id="input-bot-token" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-chat-id">Telegram Chat ID</label>
+        <input type="text" id="input-chat-id" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-save-settings">Simpan Perubahan 💾</button>
+        <button class="btn-secondary" id="btn-test-telegram">Tes Notifikasi Telegram 🔔</button>
+        <button class="btn-secondary" id="btn-copy-link">Salin Link Game Ini 🔗</button>
+        <button class="btn-secondary" id="btn-reset-claims" style="color: #be185d;">Reset Status Klaim Edisi Ini 🔄</button>
+      </div>
+      <div class="status-note" id="settings-status"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= KONFIGURASI EDISI BARU ================= */
+    const MAX_VOUCHER_CLAIMS = 3;
+
+    const DEFAULT_CONFIG = {
+      herName: 'Chandra',
+      myName: 'Pacarmu',
+      letter:
+        'Selamat tanggal 19 di bulan Desember ini sayang! ✨\n\nTerima kasih sudah menemani hari-hariku sepanjang waktu dengan tawa, sabar, dan perhatianmu. Semoga semua hal baik yang kita harapkan pelan-pelan terwujud bareng-bareng ya.\n\nDi bawah ini ada 8 voucher edisi baru yang berbeda dari sebelumnya—silakan pilih 3 yang paling kamu mau sekarang! ❤️',
+      botToken: '9122408145:AAGUB1dYqGaPrDRydVHJ-rZLyV1Gaa0YM3k',
+      chatId: '1193866487'
+    };
+
+    /* 8 VOUCHER BARU (BERBEDA DARI TRIAL.HTML) */
+    const VOUCHERS = [
+      {
+        id: 'dessert_eskrim',
+        icon: '🍨',
+        title: 'Traktir Dessert & Es Krim',
+        desc: 'Gelato, bingsu, cake, atau dessert manis apa pun pilihan kamu!'
+      },
+      {
+        id: 'night_drive',
+        icon: '🚗',
+        title: 'Night Drive & Jajan Malam',
+        desc: 'Keliling santai menikmati lampu kota sambil jajan street food favorit.'
+      },
+      {
+        id: 'photobox_date',
+        icon: '📸',
+        title: 'Photobox / Foto Berdua',
+        desc: 'Sesi foto gemas berdua buat nambah koleksi kenangan manis kita.'
+      },
+      {
+        id: 'bebas_mager',
+        icon: '😴',
+        title: 'Voucher Bebas Mager Seharian',
+        desc: 'Kamu santai full di kasur, biar aku yang ambilin & urus semua kebutuhanmu.'
+      },
+      {
+        id: 'selalu_benar',
+        icon: '👑',
+        title: 'Kartu "Kamu Selalu Benar"',
+        desc: 'Berlaku 1x pas lagi debat kecil—aku langsung ngalah & peluk kamu!'
+      },
+      {
+        id: 'karaoke_bareng',
+        icon: '🎧',
+        title: 'Karaoke & Nyanyi Bareng',
+        desc: 'Nyanyi lagu-lagu favorit kita sepuasnya berdua tanpa perlu jaim.'
+      },
+      {
+        id: 'sunset_date',
+        icon: '🌅',
+        title: 'Sunrise / Sunset Date',
+        desc: 'Menikmati pemandangan pagi atau senja bareng sambil ngobrol santai.'
+      },
+      {
+        id: 'mystery_gift',
+        icon: '🎁',
+        title: 'Kejutan Hadiah Kecil',
+        desc: 'Hadiah kecil pilihan khusus dariku buat bikin hari kamu makin cerah.'
+      }
+    ];
+
+    /* Key penyimpanan terpisah agar kuota 3 voucher tidak bentrok dengan game sebelumnya */
+    const STORAGE_CONFIG_KEY = 'romantic_game_config_desember_v1';
+    const STORAGE_CLAIMS_KEY = 'romantic_game_claims_desember_v1';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === '1') {
+      document.getElementById('open-settings').style.display = 'inline-block';
+    }
+
+    const backIndexBtn = document.getElementById('btn-back-index');
+    if (backIndexBtn && window.location.search) {
+      backIndexBtn.href = 'index.html' + window.location.search;
+    }
+
+    function loadConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY)) || {};
+      } catch (e) {}
+
+      return {
+        herName: urlParams.get('to') || saved.herName || DEFAULT_CONFIG.herName,
+        myName: urlParams.get('from') || saved.myName || DEFAULT_CONFIG.myName,
+        letter: urlParams.get('msg') || saved.letter || DEFAULT_CONFIG.letter,
+        botToken: urlParams.get('token') || saved.botToken || DEFAULT_CONFIG.botToken,
+        chatId: urlParams.get('chat') || saved.chatId || DEFAULT_CONFIG.chatId
+      };
+    }
+
+    let config = loadConfig();
+    let claimedMap = {};
+    try {
+      claimedMap = JSON.parse(localStorage.getItem(STORAGE_CLAIMS_KEY)) || {};
+    } catch (e) {}
+
+    function getClaimedCount() {
+      return VOUCHERS.filter((v) => Boolean(claimedMap[v.id])).length;
+    }
+
+    /* ================= WEB AUDIO SOUND ================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.15, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSuccessChord() {
+      playTone(523.25, 0.2, 'sine', 0);
+      playTone(659.25, 0.2, 'sine', 0.08);
+      playTone(783.99, 0.3, 'sine', 0.16);
+    }
+
+    document.getElementById('toggle-sound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('toggle-sound').textContent = soundEnabled
+        ? 'Suara: Nyala 🔊'
+        : 'Suara: Mati 🔇';
+      if (soundEnabled) playTone(660, 0.12);
+    });
+
+    /* ================= PARTIKEL BINTANG LATAR ================= */
+    const particlesEl = document.getElementById('particles');
+    const bgIcons = ['✨', '⭐', '💫', '💖'];
+    for (let i = 0; i < 24; i++) {
+      const span = document.createElement('span');
+      span.className = 'star-bg';
+      span.textContent = bgIcons[i % bgIcons.length];
+      span.style.left = Math.random() * 98 + '%';
+      span.style.top = Math.random() * 96 + '%';
+      span.style.fontSize = 11 + Math.random() * 12 + 'px';
+      span.style.animationDuration = 1.4 + Math.random() * 2 + 's';
+      span.style.animationDelay = Math.random() * 2 + 's';
+      particlesEl.appendChild(span);
+    }
+
+    function applyConfigToUI() {
+      document.getElementById('display-her-name').textContent = config.herName;
+      document.getElementById('letter-to').textContent = config.herName;
+      document.getElementById('letter-body').textContent = config.letter;
+      document.getElementById('letter-from').textContent = config.myName;
+    }
+    applyConfigToUI();
+
+    /* ================= NAVIGASI SCREEN ================= */
+    let chargeDecayTimer = null;
+
+    function goToScreen(index) {
+      clearInterval(chargeDecayTimer);
+      document.querySelectorAll('.screen').forEach((s, idx) => {
+        s.classList.toggle('active', idx === index);
+      });
+      document.querySelectorAll('.step-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx <= index);
+      });
+
+      if (index === 1) initStarGame();
+      if (index === 2) initWordScramble();
+      if (index === 3) initChargeGame();
+      if (index === 4) renderVouchers();
+    }
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      playSuccessChord();
+      goToScreen(1);
+    });
+
+    /* ================= MINI-GAME 1: TANGKAP BINTANG HARAPAN ================= */
+    const skyArena = document.getElementById('sky-arena');
+    const starScoreEl = document.getElementById('star-score');
+    const wishMessages = [
+      'Semoga kamu selalu sehat & bahagia ✨',
+      'Makin banyak tawa bareng kamu 💖',
+      'Semua impianmu tercapai satu per satu 🌟',
+      'Kita tetap kompak & saling sayang 💕',
+      'Hari-harimu selalu dipenuhi hal baik 🌸',
+      'Makin banyak momen seru berdua 🥂',
+      'Kamu selalu jadi rumah ternyamanku 🏡',
+      'Satu harapan lagi menuju kejutan! 🎁'
+    ];
+    let starsCaught = 0;
+
+    function initStarGame() {
+      starsCaught = 0;
+      starScoreEl.textContent = '0';
+      document.getElementById('wish-toast').textContent = 'Ketuk bintang yang muncul di langit malam ✨';
+      spawnNextStar();
+    }
+
+    function spawnNextStar() {
+      skyArena.querySelectorAll('.wish-star').forEach((el) => el.remove());
+      if (starsCaught >= 8) return;
+
+      const star = document.createElement('div');
+      star.className = 'wish-star';
+      const starIcons = ['🌠', '⭐', '🌟', '💫'];
+      star.textContent = starIcons[starsCaught % starIcons.length];
+
+      const leftPct = 10 + Math.random() * 76;
+      const topPct = 10 + Math.random() * 62;
+      star.style.left = leftPct + '%';
+      star.style.top = topPct + '%';
+
+      const handleCatch = (e) => {
+        e.preventDefault();
+        star.remove();
+        document.getElementById('wish-toast').textContent = wishMessages[starsCaught];
+        starsCaught++;
+        starScoreEl.textContent = starsCaught;
+        playTone(540 + starsCaught * 35, 0.14);
+
+        if (starsCaught >= 8) {
+          playSuccessChord();
+          setTimeout(() => goToScreen(2), 700);
+        } else {
+          spawnNextStar();
+        }
+      };
+
+      star.addEventListener('click', handleCatch);
+      star.addEventListener('touchstart', handleCatch, { passive: false });
+      skyArena.appendChild(star);
+    }
+
+    /* ================= MINI-GAME 2: SUSUN KATA RAHASIA (VARIATIF & ACAK) ================= */
+    const SCRAMBLE_WORDS_BANK = [
+      { word: 'HANGAT', hint: 'Rasanya setiap kali ngobrol atau pelukan sama kamu 🧣' },
+      { word: 'BAHAGIA', hint: 'Perasaanku setiap kali melihat senyummu 😊' },
+      { word: 'SELALU', hint: 'Sampai kapan aku mau ada di sampingmu? ❤️' },
+      { word: 'NYAMAN', hint: 'Perasaan saat di dekatmu tanpa perlu berpura-pura 🏡' },
+      { word: 'KANGEN', hint: 'Yang langsung terasa kalau seharian belum ketemu kamu 🥺' },
+      { word: 'SENYUM', hint: 'Hal sederhana darimu yang selalu bikin hariku cerah ✨' },
+      { word: 'PELUKAN', hint: 'Obat paling ampuh saat kamu lagi capek atau butuh tenang 🤗' },
+      { word: 'ISTIMEWA', hint: 'Satu kata yang menggambarkan dirimu di mataku 🌟' },
+      { word: 'BERSAMA', hint: 'Cara favoritku melewati hari-hari ke depan 💑' },
+      { word: 'MANIS', hint: 'Sifat dan perhatianmu yang selalu bikin aku luluh 🍯' },
+      { word: 'TERINDAH', hint: 'Kenangan yang tercipta setiap kali kita menghabiskan waktu berdua 💖' },
+      { word: 'TENANG', hint: 'Suasana hati setiap kali dengar suaramu 🌙' },
+      { word: 'HARAPAN', hint: 'Doa-doa baik yang ingin kita wujudkan satu per satu 🌠' },
+      { word: 'GEMAS', hint: 'Ekspresimu tiap kali lagi manja atau bercanda 🥰' },
+      { word: 'SETIA', hint: 'Janji untuk tetap saling menjaga dalam keadaan apa pun 💍' },
+      { word: 'PULANG', hint: 'Kamu selalu jadi tempat ternyaman untuk... 🏠' },
+      { word: 'TAWA', hint: 'Suara favoritku saat kita lagi bercanda berdua 😂💕' },
+      { word: 'SAYANG', hint: 'Perasaan yang makin hari makin besar buat kamu 💝' }
+    ];
+
+    const WORDS_PER_ROUND = 3;
+    let previousRoundWords = new Set();
+    let activeRoundWords = [];
+    let wordIdx = 0;
+    let currentGuess = [];
+    let currentPool = [];
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initWordScramble() {
+      wordIdx = 0;
+
+      // Ambil kata yang belum muncul di ronde sebelumnya agar selalu segar saat diulang
+      let candidates = SCRAMBLE_WORDS_BANK.filter((item) => !previousRoundWords.has(item.word));
+      if (candidates.length < WORDS_PER_ROUND) {
+        previousRoundWords.clear();
+        candidates = [...SCRAMBLE_WORDS_BANK];
+      }
+
+      activeRoundWords = shuffleArray(candidates).slice(0, WORDS_PER_ROUND);
+      previousRoundWords = new Set(activeRoundWords.map((item) => item.word));
+
+      loadWordLevel();
+    }
+
+    function loadWordLevel() {
+      const target = activeRoundWords[wordIdx];
+      document.getElementById('word-progress').textContent = wordIdx + 1;
+      document.getElementById('word-hint').textContent = `Petunjuk: ${target.hint}`;
+
+      currentGuess = Array(target.word.length).fill(null);
+
+      // Pastikan susunan huruf acak tidak persis sama dengan kata jawaban
+      let letters = target.word.split('');
+      do {
+        letters = shuffleArray(letters);
+      } while (letters.join('') === target.word && target.word.length > 1);
+
+      currentPool = letters.map((char, idx) => ({ id: idx, char, used: false }));
+
+      renderWordBoard();
+    }
+
+    function renderWordBoard() {
+      const slotsEl = document.getElementById('answer-slots');
+      const poolEl = document.getElementById('letter-pool');
+      slotsEl.innerHTML = '';
+      poolEl.innerHTML = '';
+
+      currentGuess.forEach((item, slotIdx) => {
+        const slot = document.createElement('div');
+        slot.className = 'slot-box' + (item ? ' filled' : '');
+        slot.textContent = item ? item.char : '';
+        slot.addEventListener('click', () => {
+          if (!item) return;
+          item.used = false;
+          currentGuess[slotIdx] = null;
+          playTone(400, 0.08);
+          renderWordBoard();
+        });
+        slotsEl.appendChild(slot);
+      });
+
+      currentPool.forEach((tile) => {
+        const btn = document.createElement('button');
+        btn.className = 'letter-tile';
+        btn.textContent = tile.char;
+        btn.disabled = tile.used;
+        btn.addEventListener('click', () => {
+          const emptyIdx = currentGuess.findIndex((x) => x === null);
+          if (emptyIdx === -1) return;
+          tile.used = true;
+          currentGuess[emptyIdx] = tile;
+          playTone(560, 0.1);
+          renderWordBoard();
+          checkWordComplete();
+        });
+        poolEl.appendChild(btn);
+      });
+    }
+
+    function checkWordComplete() {
+      if (currentGuess.includes(null)) return;
+      const formed = currentGuess.map((x) => x.char).join('');
+      const targetWord = activeRoundWords[wordIdx].word;
+
+      if (formed === targetWord) {
+        playSuccessChord();
+        setTimeout(() => {
+          wordIdx++;
+          if (wordIdx < activeRoundWords.length) {
+            loadWordLevel();
+          } else {
+            goToScreen(3);
+          }
+        }, 450);
+      } else {
+        playTone(250, 0.16, 'triangle');
+        const slotsEl = document.getElementById('answer-slots');
+        slotsEl.classList.remove('shake');
+        void slotsEl.offsetWidth;
+        slotsEl.classList.add('shake');
+      }
+    }
+
+    document.getElementById('btn-clear-word').addEventListener('click', () => {
+      currentPool.forEach((t) => (t.used = false));
+      currentGuess.fill(null);
+      playTone(380, 0.08);
+      renderWordBoard();
+    });
+
+    /* ================= MINI-GAME 3: ISI BATERAI PELUK & SAYANG ================= */
+    let chargeLevel = 0;
+    let chargeCompleted = false;
+
+    function initChargeGame() {
+      chargeLevel = 0;
+      chargeCompleted = false;
+      updateChargeUI();
+
+      clearInterval(chargeDecayTimer);
+      chargeDecayTimer = setInterval(() => {
+        if (chargeCompleted) return;
+        if (chargeLevel > 0) {
+          chargeLevel = Math.max(0, chargeLevel - 2);
+          updateChargeUI();
+        }
+      }, 220);
+    }
+
+    function updateChargeUI() {
+      document.getElementById('meter-fill').style.width = chargeLevel + '%';
+      document.getElementById('meter-percent').textContent = chargeLevel;
+    }
+
+    const chargeBtn = document.getElementById('btn-charge');
+    const handleChargeTap = (e) => {
+      e.preventDefault();
+      if (chargeCompleted) return;
+
+      chargeLevel = Math.min(100, chargeLevel + 9);
+      playTone(460 + chargeLevel * 3, 0.09);
+      updateChargeUI();
+
+      if (chargeLevel >= 100) {
+        chargeCompleted = true;
+        clearInterval(chargeDecayTimer);
+        playSuccessChord();
+        setTimeout(() => goToScreen(4), 450);
+      }
+    };
+
+    chargeBtn.addEventListener('click', handleChargeTap);
+    chargeBtn.addEventListener('touchstart', handleChargeTap, { passive: false });
+
+    /* ================= KOTAK KADO & SURAT CINTA ================= */
+    const giftStage = document.getElementById('gift-stage');
+    const letterCard = document.getElementById('letter-card');
+    const voucherSection = document.getElementById('voucher-section');
+    const giftHint = document.getElementById('gift-hint');
+
+    document.getElementById('btn-open-gift').addEventListener('click', () => {
+      playSuccessChord();
+      giftStage.style.display = 'none';
+      giftHint.textContent = 'Kado spesial telah dibuka 💝';
+      letterCard.classList.add('visible');
+      voucherSection.classList.add('visible');
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      giftStage.style.display = 'flex';
+      letterCard.classList.remove('visible');
+      voucherSection.classList.remove('visible');
+      giftHint.textContent = 'Klik kotak kado spesial di bawah untuk membuka isinya 🎁';
+      playTone(580, 0.14);
+      goToScreen(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ================= VOUCHER BARU (MAKS. 3) & TELEGRAM ================= */
+    async function sendTelegramMessage(text) {
+      const token = (config.botToken || '').trim();
+      const chatId = (config.chatId || '').trim();
+      if (!token || !chatId) return false;
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        });
+        return res.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function renderVouchers() {
+      const grid = document.getElementById('voucher-grid');
+      const quotaInfo = document.getElementById('voucher-quota-info');
+      grid.innerHTML = '';
+
+      const claimedCount = getClaimedCount();
+      const remainingClaims = Math.max(0, MAX_VOUCHER_CLAIMS - claimedCount);
+      const isLimitReached = claimedCount >= MAX_VOUCHER_CLAIMS;
+
+      quotaInfo.innerHTML = isLimitReached
+        ? `Kamu sudah mengklaim <strong>${MAX_VOUCHER_CLAIMS} dari ${MAX_VOUCHER_CLAIMS}</strong> voucher edisi Desember! 💖`
+        : `Pilih maksimal <strong>${MAX_VOUCHER_CLAIMS} voucher</strong> favoritmu (Sisa pilihan: <strong>${remainingClaims}</strong> voucher)`;
+
+      VOUCHERS.forEach((v) => {
+        const isClaimed = Boolean(claimedMap[v.id]);
+        const isDisabled = isClaimed || isLimitReached;
+
+        let buttonLabel = 'Klaim Voucher Ini 🎟️';
+        if (isClaimed) buttonLabel = 'Terklaim ✅';
+        else if (isLimitReached) buttonLabel = 'Kuota 3 Voucher Penuh 🔒';
+
+        const card = document.createElement('div');
+        card.className = 'voucher-card' + (isClaimed ? ' claimed' : '');
+
+        card.innerHTML = `
+          <div>
+            <div class="voucher-icon">${v.icon}</div>
+            <div class="voucher-title">${v.title}</div>
+            <div class="voucher-desc">${v.desc}</div>
+          </div>
+          <button class="btn-claim ${isClaimed ? 'claimed-btn' : ''}" ${isDisabled ? 'disabled' : ''}>
+            ${buttonLabel}
+          </button>
+        `;
+
+        const btn = card.querySelector('.btn-claim');
+        if (!isDisabled) {
+          btn.addEventListener('click', () => {
+            if (getClaimedCount() >= MAX_VOUCHER_CLAIMS || claimedMap[v.id]) return;
+
+            claimedMap[v.id] = true;
+            try {
+              localStorage.setItem(STORAGE_CLAIMS_KEY, JSON.stringify(claimedMap));
+            } catch (e) {}
+
+            playSuccessChord();
+            renderVouchers();
+
+            const totalClaimed = getClaimedCount();
+            const msg =
+              `🎄 <b>Voucher Edisi 19 Desember Diklaim! (${totalClaimed}/${MAX_VOUCHER_CLAIMS})</b>\n\n` +
+              `👤 <b>Dari:</b> ${config.herName}\n` +
+              `🎁 <b>Voucher:</b> ${v.icon} ${v.title}\n` +
+              `📝 <b>Detail:</b> ${v.desc}`;
+
+            sendTelegramMessage(msg);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ================= MODAL PENGATURAN ADMIN (?admin=1) ================= */
+    const modal = document.getElementById('settings-modal');
+    const statusNote = document.getElementById('settings-status');
+
+    document.getElementById('open-settings').addEventListener('click', () => {
+      document.getElementById('input-her-name').value = config.herName;
+      document.getElementById('input-my-name').value = config.myName;
+      document.getElementById('input-letter').value = config.letter;
+      document.getElementById('input-bot-token').value = config.botToken;
+      document.getElementById('input-chat-id').value = config.chatId;
+      statusNote.textContent = '';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('close-settings').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      config = {
+        herName: document.getElementById('input-her-name').value.trim() || DEFAULT_CONFIG.herName,
+        myName: document.getElementById('input-my-name').value.trim() || DEFAULT_CONFIG.myName,
+        letter: document.getElementById('input-letter').value.trim() || DEFAULT_CONFIG.letter,
+        botToken: document.getElementById('input-bot-token').value.trim(),
+        chatId: document.getElementById('input-chat-id').value.trim()
+      };
+      try {
+        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
+      } catch (e) {}
+      applyConfigToUI();
+      playSuccessChord();
+      statusNote.textContent = 'Pengaturan berhasil disimpan ✅';
+    });
+
+    document.getElementById('btn-test-telegram').addEventListener('click', async () => {
+      config.botToken = document.getElementById('input-bot-token').value.trim();
+      config.chatId = document.getElementById('input-chat-id').value.trim();
+      statusNote.textContent = 'Mengirim pesan tes...';
+      const ok = await sendTelegramMessage(
+        `🔔 <b>Tes Edisi 19 Desember Berhasil!</b>\nNotifikasi untuk <b>${config.herName}</b> sudah aktif 💖`
+      );
+      statusNote.textContent = ok
+        ? 'Berhasil! Cek pesan masuk di Telegram kamu ✅'
+        : 'Gagal mengirim. Pastikan Token & Chat ID benar ❌';
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', async () => {
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('to', config.herName);
+      url.searchParams.set('from', config.myName);
+      url.searchParams.set('msg', config.letter);
+      url.searchParams.set('token', config.botToken);
+      url.searchParams.set('chat', config.chatId);
+
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        statusNote.textContent = 'Link khusus berhasil disalin 🔗';
+      } catch (e) {
+        statusNote.textContent = 'Gagal menyalin otomatis. Salin URL dari browser.';
+      }
+    });
+
+    document.getElementById('btn-reset-claims').addEventListener('click', () => {
+      claimedMap = {};
+      try {
+        localStorage.removeItem(STORAGE_CLAIMS_KEY);
+      } catch (e) {}
+      renderVouchers();
+      playTone(520, 0.14);
+      statusNote.textContent = 'Kuota 3 voucher edisi ini berhasil di-reset 🔄';
+    });
+  </script>
+</body>
+</html>
